@@ -1,0 +1,50 @@
+START
+
+1. POWER ON & INITIALIZE
+   - Turn on Remote Controller and Boat System
+   - Connect Mobile Phone to Remote Controller via Bluetooth
+   - Establish wireless link between Remote and Boat via LoRa
+   - Set Boat Paddles to STOP and Platform to UP (Home) position
+   - Display "System Ready" on Boat LCD
+
+2. WAIT FOR USER INPUT
+   - User selects a control action on the Mobile Phone
+
+3. TRANSMIT COMMAND
+   - Phone sends command to Remote Controller (Bluetooth)
+   - Remote Controller forwards command to Boat (LoRa)
+   - Boat receives command and updates LCD status
+
+4. CHECK COMMAND TYPE (DECISION)
+
+   - IF Command is "MOVE BOAT" (Forward, Backward, Left, Right):
+       -> Activate boat paddles in the selected direction
+       -> Navigate boat toward floating trash
+       -> RETURN TO STEP 2
+
+   - ELSE IF Command is "STOP BOAT":
+       -> Stop all boat paddles
+       -> Hold boat position in the water
+       -> RETURN TO STEP 2
+
+   - ELSE IF Command is "LOWER PLATFORM":
+       -> Rotate platform motors downward
+       -> Allow counterweight (pabigat) to pull platform beneath the water surface
+       -> Position platform underneath the floating trash
+       -> RETURN TO STEP 2
+
+   - ELSE IF Command is "RAISE PLATFORM":
+       -> Rotate platform motors upward
+       -> Lift platform out of the water, scooping and connecting the trash onto the platform
+       -> Hold trash securely on the platform
+       -> RETURN TO STEP 2
+
+5. REPEAT OR SHUTDOWN
+   - IF Operation is complete:
+       -> Navigate boat back to shore
+       -> Stop all motors and power off system
+       -> END
+   - ELSE:
+       -> RETURN TO STEP 2
+
+END
